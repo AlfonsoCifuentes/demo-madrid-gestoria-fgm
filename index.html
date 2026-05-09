@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gestoría FGM — Gestoría y Asesoría en Madrid</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #0D3349;
+      --blue: #2196F3;
+      --blue-light: #E3F2FD;
+      --white: #FFFFFF;
+      --text-dark: #0a1f2e;
+      --text-muted: #4a6070;
+      --border: rgba(13,51,73,0.1);
+      --transition: 0.3s ease;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--text-dark);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(13,51,73,0.97);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 5%;
+    }
+
+    .nav-logo {
+      font-family: 'Source Serif 4', serif;
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: var(--white);
+      text-decoration: none;
+      letter-spacing: -0.5px;
+    }
+
+    .nav-logo span { color: var(--blue); }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: rgba(255,255,255,0.8);
+      text-decoration: none;
+      transition: color var(--transition);
+    }
+
+    .nav-links a:hover { color: var(--white); }
+
+    .nav-cta {
+      background: var(--blue);
+      color: var(--white) !important;
+      padding: 0.6rem 1.4rem;
+      border-radius: 6px;
+      font-weight: 600 !important;
+      transition: background var(--transition), transform var(--transition) !important;
+    }
+
+    .nav-cta:hover {
+      background: #1976D2 !important;
+      transform: translateY(-1px);
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(160deg, rgba(13,51,73,0.92) 0%, rgba(13,51,73,0.78) 100%),
+                  url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=1600&q=80') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      padding: 0 5%;
+    }
+
+    .hero-content {
+      max-width: 700px;
+      color: var(--white);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: var(--blue);
+      border-radius: 4px;
+      padding: 0.35rem 1rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      color: var(--white);
+    }
+
+    .hero h1 {
+      font-family: 'Source Serif 4', serif;
+      font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      opacity: 0.88;
+      margin-bottom: 2.2rem;
+      max-width: 520px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--blue);
+      color: var(--white);
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 0.85rem 2rem;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: background var(--transition), transform var(--transition);
+      box-shadow: 0 4px 20px rgba(33,150,243,0.35);
+    }
+
+    .btn-primary:hover {
+      background: #1976D2;
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      border: 2px solid rgba(255,255,255,0.5);
+      color: var(--white);
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 0.85rem 2rem;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: border-color var(--transition), background var(--transition);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--white);
+      background: rgba(255,255,255,0.1);
+    }
+
+    /* TRUST BAR */
+    .trust-bar {
+      background: var(--navy);
+      padding: 1.5rem 5%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 3rem;
+      flex-wrap: wrap;
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      color: rgba(255,255,255,0.85);
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .trust-item svg {
+      width: 20px;
+      height: 20px;
+      stroke: var(--blue);
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    /* SERVICES */
+    .services {
+      padding: 5rem 5%;
+      background: #F8FAFC;
+    }
+
+    .section-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 0.6rem;
+    }
+
+    .section-title {
+      font-family: 'Source Serif 4', serif;
+      font-size: clamp(1.7rem, 3vw, 2.4rem);
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 0.8rem;
+    }
+
+    .section-sub {
+      font-size: 1rem;
+      color: var(--text-muted);
+      max-width: 540px;
+    }
+
+    .services-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .services-header .section-sub { margin: 0 auto; }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .service-card {
+      background: var(--white);
+      border-radius: 12px;
+      padding: 2rem;
+      border: 1px solid var(--border);
+      transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition);
+    }
+
+    .service-card:hover {
+      border-color: var(--blue);
+      box-shadow: 0 8px 32px rgba(33,150,243,0.1);
+      transform: translateY(-3px);
+    }
+
+    .service-number {
+      font-family: 'Source Serif 4', serif;
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--blue-light);
+      line-height: 1;
+      margin-bottom: 0.8rem;
+    }
+
+    .service-card h3 {
+      font-family: 'Source Serif 4', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+      color: var(--navy);
+    }
+
+    .service-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    /* DIGITAL SECTION */
+    .digital {
+      padding: 5rem 5%;
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    .digital-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 5rem;
+      flex-wrap: wrap;
+    }
+
+    .digital-content { flex: 1 1 380px; }
+
+    .digital .section-tag { color: var(--blue); }
+    .digital .section-title { color: var(--white); }
+    .digital .section-sub { color: rgba(255,255,255,0.75); margin-bottom: 2rem; }
+
+    .feature-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .feature-dot {
+      width: 32px;
+      height: 32px;
+      background: var(--blue);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .feature-dot svg {
+      width: 16px;
+      height: 16px;
+      stroke: var(--white);
+      fill: none;
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .feature-item-text h4 {
+      font-weight: 600;
+      margin-bottom: 0.15rem;
+      font-size: 0.95rem;
+    }
+
+    .feature-item-text p {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.65);
+    }
+
+    .digital-visual {
+      flex: 1 1 300px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .digital-stat {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 12px;
+      padding: 1.5rem;
+      text-align: center;
+    }
+
+    .digital-stat-number {
+      font-family: 'Source Serif 4', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--blue);
+      line-height: 1;
+    }
+
+    .digital-stat-label {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.65);
+      margin-top: 0.3rem;
+    }
+
+    /* WHY US */
+    .why-us {
+      padding: 5rem 5%;
+    }
+
+    .why-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 5rem;
+      flex-wrap: wrap;
+    }
+
+    .why-content { flex: 1 1 340px; }
+
+    .why-image {
+      flex: 1 1 380px;
+      border-radius: 16px;
+      overflow: hidden;
+      max-height: 450px;
+    }
+
+    .why-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .why-grid {
+      margin-top: 2rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+    }
+
+    .why-card {
+      background: #F8FAFC;
+      border-radius: 10px;
+      padding: 1.2rem;
+      border: 1px solid var(--border);
+    }
+
+    .why-card-icon {
+      width: 36px;
+      height: 36px;
+      background: var(--blue-light);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 0.8rem;
+    }
+
+    .why-card-icon svg {
+      width: 18px;
+      height: 18px;
+      stroke: var(--blue);
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .why-card h4 {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 0.3rem;
+    }
+
+    .why-card p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* CONTACT */
+    .contact-section {
+      padding: 5rem 5%;
+      background: #F8FAFC;
+    }
+
+    .contact-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: flex;
+      gap: 4rem;
+      flex-wrap: wrap;
+      align-items: flex-start;
+    }
+
+    .contact-info { flex: 1 1 280px; }
+    .contact-info .section-sub { margin-bottom: 2rem; }
+
+    .contact-details {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .contact-item-icon {
+      width: 42px;
+      height: 42px;
+      background: var(--blue-light);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .contact-item-icon svg {
+      width: 20px;
+      height: 20px;
+      stroke: var(--blue);
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .contact-item-text strong {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 0.1rem;
+    }
+
+    .contact-item-text span {
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    .contact-form {
+      flex: 1 1 360px;
+      background: var(--white);
+      border-radius: 16px;
+      padding: 2.5rem;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 24px rgba(13,51,73,0.06);
+    }
+
+    .contact-form h3 {
+      font-family: 'Source Serif 4', serif;
+      font-weight: 700;
+      font-size: 1.4rem;
+      margin-bottom: 1.5rem;
+      color: var(--navy);
+    }
+
+    .form-group { margin-bottom: 1.1rem; }
+
+    .form-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 0.4rem;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      background: #F8FAFC;
+      transition: border-color var(--transition);
+      outline: none;
+      color: var(--text-dark);
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--blue);
+      background: var(--white);
+    }
+
+    .form-group textarea { resize: vertical; min-height: 90px; }
+
+    .btn-form {
+      width: 100%;
+      background: var(--navy);
+      color: var(--white);
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 0.9rem;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background var(--transition), transform var(--transition);
+      margin-top: 0.5rem;
+    }
+
+    .btn-form:hover {
+      background: var(--blue);
+      transform: translateY(-1px);
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--text-dark);
+      color: rgba(255,255,255,0.65);
+      text-align: center;
+      padding: 2rem 5%;
+      font-size: 0.88rem;
+    }
+
+    footer a { color: rgba(255,255,255,0.65); text-decoration: none; }
+    footer strong { color: var(--white); }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .trust-bar { gap: 1.5rem; }
+      .digital-inner, .why-inner, .contact-inner { gap: 2.5rem; }
+      .why-grid { grid-template-columns: 1fr; }
+      .digital-visual { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">Gestoría <span>FGM</span></a>
+    <ul class="nav-links">
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#digital">Portal Digital</a></li>
+      <li><a href="#nosotros">Nosotros</a></li>
+      <li><a href="#contacto" class="nav-cta">Consulta gratuita</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+    <div class="hero-content">
+      <div class="hero-badge">Gestoría · Asesoría · Madrid</div>
+      <h1>Tu gestoría de confianza en Madrid, ahora también digital</h1>
+      <p>Más de 30 años resolviendo trámites administrativos, fiscales y laborales para empresas y particulares. Eficacia, orden y transparencia.</p>
+      <div class="hero-actions">
+        <a href="tel:+34917262385" class="btn-primary">Llamar ahora</a>
+        <a href="#servicios" class="btn-outline">Ver servicios</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST BAR -->
+  <div class="trust-bar">
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      +30 años de experiencia
+    </div>
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      +500 clientes activos
+    </div>
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6M9 12h6M9 15h4"/></svg>
+      Gestión 100% online disponible
+    </div>
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      Respuesta en menos de 24h
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section class="services" id="servicios">
+    <div class="services-header">
+      <div class="section-tag">Nuestros servicios</div>
+      <h2 class="section-title">Todo lo que necesitas, en un solo lugar</h2>
+      <p class="section-sub">Gestionamos los trámites más complejos para que tú puedas centrarte en lo que importa.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-number">01</div>
+        <h3>Asesoría Fiscal y Tributaria</h3>
+        <p>Declaración de la renta, IVA, Impuesto de Sociedades, optimización fiscal para autónomos y empresas. Sin sorpresas.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-number">02</div>
+        <h3>Gestión Laboral</h3>
+        <p>Altas y bajas en la Seguridad Social, nóminas, contratos, despidos, ERE y todo lo relacionado con el personal.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-number">03</div>
+        <h3>Constitución de Empresas</h3>
+        <p>Constitución de SL, SLU y autónomos. Trámites con el Registro Mercantil, obtención de CIF y licencias.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-number">04</div>
+        <h3>Trámites Administrativos</h3>
+        <p>Subvenciones, concursos públicos, licencias de actividad, extranjería y representación ante organismos oficiales.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIGITAL PORTAL -->
+  <section class="digital" id="digital">
+    <div class="digital-inner">
+      <div class="digital-content">
+        <div class="section-tag">Portal digital</div>
+        <h2 class="section-title">Tu gestoría en el móvil, 24/7</h2>
+        <p class="section-sub">Accede a tus documentos, firma digitalmente y comunícate con tu gestor desde cualquier lugar.</p>
+        <ul class="feature-list">
+          <li class="feature-item">
+            <div class="feature-dot"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <div class="feature-item-text">
+              <h4>Firma electrónica certificada</h4>
+              <p>Firma documentos legalmente válidos sin desplazarte a ningún sitio.</p>
+            </div>
+          </li>
+          <li class="feature-item">
+            <div class="feature-dot"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <div class="feature-item-text">
+              <h4>Acceso a tu expediente</h4>
+              <p>Consulta el estado de todos tus trámites en tiempo real desde tu panel.</p>
+            </div>
+          </li>
+          <li class="feature-item">
+            <div class="feature-dot"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <div class="feature-item-text">
+              <h4>Alertas de vencimientos</h4>
+              <p>Recibe notificaciones automáticas de plazos fiscales y laborales.</p>
+            </div>
+          </li>
+          <li class="feature-item">
+            <div class="feature-dot"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <div class="feature-item-text">
+              <h4>Chat directo con tu gestor</h4>
+              <p>Comunicación segura y cifrada con tu equipo gestor asignado.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="digital-visual">
+        <div class="digital-stat">
+          <div class="digital-stat-number">99%</div>
+          <div class="digital-stat-label">Trámites sin desplazamiento</div>
+        </div>
+        <div class="digital-stat">
+          <div class="digital-stat-number">24h</div>
+          <div class="digital-stat-label">Tiempo máximo de respuesta</div>
+        </div>
+        <div class="digital-stat">
+          <div class="digital-stat-number">30+</div>
+          <div class="digital-stat-label">Años en el sector</div>
+        </div>
+        <div class="digital-stat">
+          <div class="digital-stat-number">500+</div>
+          <div class="digital-stat-label">Clientes satisfechos</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section class="why-us" id="nosotros">
+    <div class="why-inner">
+      <div class="why-image">
+        <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?w=800&q=80" alt="Equipo de Gestoría FGM" loading="lazy" />
+      </div>
+      <div class="why-content">
+        <div class="section-tag">Por qué FGM</div>
+        <h2 class="section-title">Experiencia, rigor y trato personal</h2>
+        <p class="section-sub">No somos una franquicia. Somos un equipo de gestores con nombre propio que conoce tu situación al detalle.</p>
+        <div class="why-grid">
+          <div class="why-card">
+            <div class="why-card-icon">
+              <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </div>
+            <h4>Equipo propio</h4>
+            <p>Gestores colegiados asignados a tu cuenta.</p>
+          </div>
+          <div class="why-card">
+            <div class="why-card-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h4>Sin letra pequeña</h4>
+            <p>Tarifas transparentes sin costes ocultos.</p>
+          </div>
+          <div class="why-card">
+            <div class="why-card-icon">
+              <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            </div>
+            <h4>Plataforma digital</h4>
+            <p>Portal propio para gestión online completa.</p>
+          </div>
+          <div class="why-card">
+            <div class="why-card-icon">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+            </div>
+            <h4>Disponibilidad</h4>
+            <p>Tu expediente disponible 24/7 en tu panel.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact-section" id="contacto">
+    <div class="contact-inner">
+      <div class="contact-info">
+        <div class="section-tag">Contacto</div>
+        <h2 class="section-title">Primera consulta gratuita</h2>
+        <p class="section-sub">Cuéntanos tu situación y te explicamos cómo podemos ayudarte, sin compromiso.</p>
+        <div class="contact-details">
+          <div class="contact-item">
+            <div class="contact-item-icon">
+              <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.29h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.96a16 16 0 0 0 6.13 6.13l.96-.94a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7a2 2 0 0 1 1.72 2z"/></svg>
+            </div>
+            <div class="contact-item-text">
+              <strong>Teléfono</strong>
+              <span>+34 917 26 23 85</span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">
+              <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <div class="contact-item-text">
+              <strong>Email</strong>
+              <span>info@gestoriafgm.es</span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">
+              <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div class="contact-item-text">
+              <strong>Ubicación</strong>
+              <span>Madrid, España</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form">
+        <h3>Solicitar consulta gratuita</h3>
+        <form>
+          <div class="form-group">
+            <label>Nombre / Empresa</label>
+            <input type="text" placeholder="Tu nombre o razón social" />
+          </div>
+          <div class="form-group">
+            <label>Teléfono</label>
+            <input type="tel" placeholder="+34 600 000 000" />
+          </div>
+          <div class="form-group">
+            <label>Tipo de consulta</label>
+            <select>
+              <option>Selecciona una categoría...</option>
+              <option>Fiscal / Impuestos</option>
+              <option>Gestión Laboral</option>
+              <option>Constitución de empresa</option>
+              <option>Trámites administrativos</option>
+              <option>Otro</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Descripción breve</label>
+            <textarea placeholder="Cuéntanos qué necesitas..."></textarea>
+          </div>
+          <button type="submit" class="btn-form">Solicitar consulta gratuita</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p><strong>Gestoría Administrativa FGM</strong> · Gestoría y Asesoría en Madrid</p>
+    <p style="margin-top:0.4rem;font-size:0.8rem;">© 2026 Gestoría FGM. Demo creada por <a href="#">Kunilingus Agency</a>.</p>
+  </footer>
+
+</body>
+</html>
